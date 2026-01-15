@@ -1,0 +1,122 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section d-flex align-items-center text-center text-white" style="min-height: 60vh;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Tentang <span class="text-primary">NF Rental</span></h1>
+        <p class="fs-4 text-white-50 mb-4">Inovasi Teknologi dari Kampus IT Terbaik.</p>
+        <div class="d-inline-block border-bottom border-3 border-warning pb-2">
+            <span class="badge bg-warning text-dark fw-bold">Sejak 2025</span>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-darker">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <div class="card bg-dark text-white border-primary p-4 shadow-lg">
+                    <h2 class="text-primary mb-4 fw-bold">Latar Belakang</h2>
+                    <p class="lead">
+                        <strong class="text-white">NF Rental</strong> bermula dari sebuah visi sederhana di koridor
+                        kampus
+                        <span class="text-warning">STT Terpadu Nurul Fikri</span>.
+                    </p>
+                    <p class="text-white-50">
+                        Awalnya diinisiasi sebagai <strong>Project Akhir Mata Kuliah Dasar-Dasar Pemrograman</strong>,
+                        kami menyadari bahwa kebutuhan hiburan berkualitas bagi mahasiswa dan masyarakat Jakarta Selatan
+                        sangat tinggi.
+                        Dengan semangat <em>Technopreneurship</em> yang ditanamkan oleh STT-NF, kami mentransformasi
+                        baris-baris kode Python
+                        menjadi sebuah platform penyewaan konsol yang modern, transparan, dan terintegrasi.
+                    </p>
+                    <p class="text-white-50 mb-0">
+                        Kami percaya bahwa <em>gaming</em> bukan sekadar hobi, tapi sebuah pengalaman (experience) yang
+                        harus didukung oleh teknologi yang memudahkan.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                
+                    <h1 class="display-1 text-warning fw-bold mb-0">STT</h1>
+                    <h1 class="display-1 text-primary fw-bold">NF</h1>
+                    <p class="mt-2 text-white">Campus Project 2026</p>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 container">
+    <div class="text-center mb-5">
+        <h2 class="section-title text-success">Meet The Developers</h2>
+        <p class="text-white-50">Orang-orang di balik layar sistem NF Rental.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card bg-dark text-white h-100 border-warning text-center p-5 vip-glow">
+                <div class="mb-3">
+                    <div class="rounded-circle bg-warning d-inline-flex align-items-center justify-content-center"
+                        style="width: 155px; height: 155px;">
+                        <img src="{% static 'images/alex.jpeg' %}" alt="Dhio Patty Alexander" class="rounded-circle"
+                            style="width: 150px; height: 150px;">
+                    </div>
+                </div>
+                <h5 class="fw-bold text-warning">Dhio Patty Alexander</h5>
+                <p class="badge bg-warning text-dark mb-2">Team Leader</p>
+                <p class="small text-warning">Fullstack Developer & Penanggung jawab logika pemrograman Python/Django.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card bg-dark text-white h-100 border-secondary text-center p-5 shadow-sm">
+                <div class="mb-3">
+                    <div class="rounded-circle bg-secondary bg-opacity-50 d-inline-flex align-items-center justify-content-center"
+                        style="width: 155px; height: 155px;">
+                        <img src="{% static 'images/diyana.jpeg' %}" alt="Dhio Patty Alexander" class="rounded-circle"
+                            style="width: 150px; height: 150px;">
+                    </div>
+                </div>
+                <h5 class="fw-bold">Diynatul</h5>
+                <p class="badge bg-info text-dark mb-2">Anggota</p>
+                <p class="small text-white">Merancang antarmuka pengguna (Frontend) dan pengalaman visual website.</p>
+            </div> 
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card bg-dark text-white h-100 border-secondary text-center p-5 shadow-sm">
+                <div class="mb-3">
+                    <div class="rounded-circle bg-secondary bg-opacity-25 d-inline-flex align-items-center justify-content-center"
+                        style="width: 155px; height: 155px;">
+                        <img src="{% static 'images/rayyis.jpeg' %}" alt="Dhio Patty Alexander" class="rounded-circle"
+                            style="width: 150px; height: 150px;">
+
+                    </div>
+                </div>
+                <h5 class="fw-bold">Rayyis</h5>
+                <p class="badge bg-success text-white mb-2">Anggota</p>
+                <p class="small text-white">Dokumentasi</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card bg-dark text-white h-100 border-secondary text-center p-5 shadow-sm">
+                <div class="mb-3">
+                    <div class="rounded-circle bg-secondary bg-opacity-25 d-inline-flex align-items-center justify-content-center"
+                        style="width: 155px; height: 155px;">
+                        <img src="{% static 'images/rahel.jpeg' %}" alt="Dhio Patty Alexander" class="rounded-circle" style="width: 150px; height: 150px;">
+                    </div>
+                </div>
+                <h5 class="fw-bold">Rahel</h5>
+                <p class="badge bg-danger text-white mb-2">Anggota</p>
+                <p class="small text-white">Melakukan testing fitur dan memastikan sistem berjalan tanpa bug.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

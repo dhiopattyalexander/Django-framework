@@ -1,0 +1,108 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-dark text-white border-secondary shadow-lg">
+                <div class="card-header bg-black border-bottom border-primary p-4">
+                    <h3 class="mb-0 text-primary">Formulir Booking</h3>
+                    <small class="text-white">Layanan: {{ tipe }}</small>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" action="{% url 'booking' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="tipe" value="{{ tipe }}">
+                        <input type="hidden" name="harga_dasar" value="{{ harga }}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-warning">
+                                {% if is_door_to_door %}
+                                Tanggal Rental
+                                {% else %}
+                                Tanggal Bermain
+                                {% endif %}
+                            </label>
+                            <input type="date" name="tanggal"
+                                class="form-control bg-secondary text-white border-warning" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" name="nama" class="form-control bg-secondary text-white border-0"
+                                required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Usia {% if is_door_to_door %}(Min. 17 Thn){% endif %}</label>
+                                <input type="number" name="usia" class="form-control bg-secondary text-white border-0"
+                                    {% if is_door_to_door %}min="17" {% endif %} required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nomor Telepon</label>
+                                <input type="tel" name="telepon" class="form-control bg-secondary text-white border-0"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control bg-secondary text-white border-0"
+                                required>
+                        </div>
+
+                        {% if is_door_to_door %}
+                        <hr class="border-warning my-4">
+                        <h5 class="text-warning mb-3">Detail Pengiriman</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Alamat Lengkap</label>
+                            <textarea name="alamat" class="form-control bg-secondary text-white border-0" rows="3"
+                                required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Metode Pengambilan</label><br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="layanan_antar"
+                                    value="Diantar Kurir (+Ongkir)" required>
+                                <label class="form-check-label">Diantar Kurir</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="layanan_antar"
+                                    value="Ambil Sendiri di Toko">
+                                <label class="form-check-label">Ambil Sendiri</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-warning fw-bold">Durasi Sewa (Hari)</label>
+                            <input type="number" name="durasi"
+                                class="form-control bg-secondary text-white border-warning" min="1" value="1" required>
+                            <div class="form-text text-warning">Diskon 40% jika sewa lebih dari 1 hari!</div>
+                        </div>
+
+                        {% else %}
+                        <div class="mb-4">
+                            <label class="form-label text-primary fw-bold">Durasi Main (Jam)</label>
+                            <input type="number" name="durasi"
+                                class="form-control bg-secondary text-white border-primary" min="1" value="1" required>
+                            <div class="form-text text-primary">Diskon 15% jika main lebih dari 3 jam!</div>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-white">Metode Pembayaran</label>
+                            <select name="metode_pembayaran" class="form-select bg-secondary text-white border-0"
+                                required>
+                                <option value="" selected disabled>Pilih Metode Pembayaran...</option>
+                                <option value="Shopee">ShopeePay</option>
+                                <option value="Seabank">SeaBank</option>
+                                <option value="Dana">DANA</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-3">LANJUT KE PEMBAYARAN</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

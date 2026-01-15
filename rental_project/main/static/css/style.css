@@ -1,0 +1,48 @@
+:root {
+    --bg-dark: #121212;
+    --neon-blue: #0070d1;
+    --neon-red: #e60012;
+    --gold: #ffcc00;
+}
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    padding-top: 80px; /* Jarak untuk Navbar Fixed */
+}
+.custom-navbar {
+    background: rgba(0, 0, 0, 0.95) !important;
+    border-bottom: 2px solid var(--neon-blue);
+    backdrop-filter: blur(10px);
+}
+.hero-section {
+    min-height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/295/2024/11/19/16-jasa-rental-ps-jogja-murah-1277649077.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.section-title {
+    border-bottom: 3px solid var(--neon-red);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+.vip-glow {
+    background: linear-gradient(145deg, #1e1e1e, #332b00) !important;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+    border: 1px solid var(--gold) !important;
+}
+.neon-btn:hover {
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.btn-gold-hover {
+    transition: all 0.3s ease;
+}
+
+.btn-gold-hover:hover {
+    background-color: #ffd700 !important; /* Warna Emas Terang */
+    color: black !important;
+    box-shadow: 0 0 20px #ffd700; /* Efek cahaya emas */
+    border-color: #ffd700;
+    transform: translateY(-2px);
+}

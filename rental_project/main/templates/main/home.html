@@ -1,0 +1,67 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section d-flex align-items-center text-center text-white">
+    <div class="container">
+        <h1 class="display-2 fw-bold mb-3">{{ profile.nama }}</h1>
+        <p class="fs-4 text-primary mb-4">{{ profile.headline }}</p>
+        <p class="lead mb-4">{{ profile.deskripsi }}</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'booking' %}" class="btn btn-outline-light btn-lg px-4 neon-btn">Lihat Paket Promo</a>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-5 bg-darker">
+    <div class="container text-center text-white">
+        <h2 class="section-title text-primary mb-5">Ada Apa Aja Sih?</h2>
+        
+        <div class="row text-center mb-5 justify-content-center fw-bold fs-5">
+            <div class="col-md-3 col-6 mb-3 text-primary">PlayStation 5</div>
+            <div class="col-md-3 col-6 mb-3 text-danger">Nintendo Switch 2</div>
+            <div class="col-md-3 col-6 mb-3 text-warning">Makanan & Minuman</div>
+            <div class="col-md-3 col-6 mb-3 text-success">Rental Bawa Pulang</div>
+        </div>
+
+        <div id="homeCarousel" class="carousel slide border border-primary rounded-3 overflow-hidden shadow-lg" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'images/reguler.jpeg' %}" class="d-block w-100" style="height: 700px; object-fit: cover;" alt="PS5 Area">
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded">
+                        <h5>PlayStation 5 Room</h5>
+                        <p>Nikmati grafis next-gen di layar 4K.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/vip.jpeg' %}" class="d-block w-100" style="height: 700px; object-fit: cover;" alt="Nintendo Area">
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded">
+                        <h5>VIP Room</h5>
+                        <p>Main bareng teman lebih seru.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/psns.jpeg' %}" class="d-block w-100" style="height: 700px; object-fit: cover;" alt="VIP Room">
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded">
+                        <h5>PS VS Nintendo</h5>
+                        <p>Bandingkan Sendiri Keseruannya!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

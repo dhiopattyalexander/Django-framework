@@ -1,0 +1,83 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container text-white">
+    <div class="text-center mb-5">
+        <h2 class="section-title text-success mb-3">Fasilitas & Rules</h2>
+        <p class="lead text-white">Kenyamanan Anda Prioritas Kami.</p>
+    </div>
+
+    <div class="row mb-5 text-center justify-content-center">
+        <div class="col-md-3 mb-3">
+            <div class="p-3 bg-dark border border-secondary rounded">
+                <i class="bi bi-shop fs-1 text-warning"></i>
+                <h5 class="mt-2">Order Makan & Minum</h5>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="p-3 bg-dark border border-secondary rounded">
+                <i class="bi bi-house-heart fs-1 text-success"></i>
+                <h5 class="mt-2">Mushola Nyaman</h5>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="p-3 bg-dark border border-secondary rounded">
+                <i class="bi bi-droplet fs-1 text-info"></i>
+                <h5 class="mt-2">Toilet Bersih</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5 mb-5">
+        <div class="col-md-6">
+            <div class="p-4 bg-dark rounded-4 border border-secondary h-100">
+                <h3 class="text-info mb-4">🏠 Regular Room</h3>
+                <ul class="list-group list-group-flush bg-transparent">
+                    {% for fas in fasilitas_reguler %}
+                    <li class="list-group-item bg-transparent text-white border-secondary">
+                        <i class="bi bi-check2-circle me-2 text-info"></i> {{ fas }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="p-4 bg-dark rounded-4 border border-warning h-100 position-relative overflow-hidden vip-glow">
+                <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 fw-bold">VIP</div>
+                <h3 class="text-warning mb-4">👑 VIP Private Room</h3>
+                <ul class="list-group list-group-flush bg-transparent">
+                    {% for fas in fasilitas_vip %}
+                    <li class="list-group-item bg-transparent text-white border-secondary">
+                        <i class="bi bi-star-fill me-2 text-warning"></i> {{ fas }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-danger bg-opacity-10 border-danger text-white">
+        <div class="card-body p-4">
+            <h3 class="text-danger fw-bold mb-4"><i class="bi bi-exclamation-triangle"></i> RULES RENTAL</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">🚫 <strong>DILARANG MEROKOK / VAPE</strong> di dalam ruangan (Denda Rp 50.000).</li>
+                        <li class="mb-2">🚫 <strong>DILARANG MEMBAWA MAKANAN/MINUMAN LUAR</strong>.</li>
+                        <li class="mb-2">⚠️ Wajib menjaga kebersihan dan ketertiban.</li>
+                        <li class="mb-2">⚠️ Waktu sewa habis, wajib segera checkout.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">⚠️ Kerusakan alat (Stick/TV) ditanggung penyewa 100%.</li>
+                        <li class="mb-2">⚠️ Dilarang membanting Controller/Stick.</li>
+                        <li class="mb-2">⚠️ Alas kaki harap dilepas di area karpet/beanbag.</li>
+                        <li class="mb-2">✅ Have Fun & Respect Other Players!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

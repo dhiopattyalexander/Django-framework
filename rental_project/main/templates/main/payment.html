@@ -1,0 +1,88 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-white shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0">Selesaikan Pembayaran</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="alert alert-danger text-center mb-4">
+                        <small>Batas Waktu Pembayaran:</small>
+                        <h2 class="fw-bold">{{ deadline_jam }} WIB</h2>
+                        <small>Tanggal: {{ deadline_tanggal }}</small>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <p class="text-muted mb-1">Total yang harus dibayar:</p>
+                        <h3 class="fw-bold text-success">Rp {{ total_bayar }}</h3>
+                    </div>
+
+                    <div class="card bg-light mb-4 border-start border-4 border-primary">
+                        <div class="card-body text-center">
+                            <h6 class="text-muted">Metode: <strong class="text-dark">{{ metode_pembayaran }}</strong>
+                            </h6>
+                            <hr>
+                            <p class="mb-1">Silakan transfer ke:</p>
+
+                            {% if metode_pembayaran == 'Shopee' %}
+                            <h4 class="fw-bold text-primary display-6">0858-8842-6839</h4>
+                            <span class="badge bg-warning text-dark">ShopeePay</span>
+                            <p class="mt-2 small text-muted">A.n. Admin Rental</p>
+
+                            {% elif metode_pembayaran == 'Seabank' %}
+                            <h4 class="fw-bold text-primary display-6">9011 5560 7848</h4>
+                            <span class="badge bg-warning text-dark">SeaBank</span>
+                            <p class="mt-2 small text-muted">A.n. Admin Rental</p>
+
+                            {% elif metode_pembayaran == 'Dana' %}
+                            <h4 class="fw-bold text-primary display-6">085888426839</h4>
+                            <span class="badge bg-primary">DANA</span>
+                            <p class="mt-2 small text-muted">A.n. Admin Rental</p>
+                            {% else %}
+                            <p class="text-danger">Metode pembayaran tidak valid.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <form method="post" action="{% url 'process_payment' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <input type="hidden" name="nama" value="{{ nama }}">
+                        <input type="hidden" name="email" value="{{ email }}">
+                        <input type="hidden" name="telepon" value="{{ telepon }}">
+                        <input type="hidden" name="tipe" value="{{ tipe }}">
+                        <input type="hidden" name="durasi" value="{{ durasi }}">
+                        <input type="hidden" name="tanggal" value="{{ tanggal }}">
+                        <input type="hidden" name="metode_pembayaran" value="{{ metode_pembayaran }}">
+
+                        <input type="hidden" name="total_harga" value="{{ total_harga }}">
+                        <input type="hidden" name="total_bayar" value="{{ total_bayar }}">
+                        <input type="hidden" name="diskon" value="{{ diskon }}">
+                        <input type="hidden" name="info_diskon" value="{{ info_diskon }}">
+
+                        <input type="hidden" name="nomor_ruangan" value="{{ nomor_ruangan|default:'-' }}">
+                        <input type="hidden" name="alamat" value="{{ alamat|default:'-' }}">
+                        <input type="hidden" name="layanan_antar" value="{{ layanan_antar|default:'-' }}">
+
+                        <input type="hidden" name="is_door_to_door" value="{{ is_door_to_door }}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Upload Bukti Pembayaran</label>
+                            <input type="file" name="bukti_bayar" class="form-control" accept="image/*" required>
+                            <div class="form-text">Format: JPG, PNG, JPEG. Wajib diisi.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-3 fw-bold">
+                            <i class="bi bi-upload me-2"></i> KONFIRMASI PEMBAYARAN
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

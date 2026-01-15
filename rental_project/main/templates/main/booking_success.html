@@ -1,0 +1,96 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-white text-dark shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <i class="bi bi-check-circle-fill display-1"></i>
+                    <h2 class="mt-3">Booking Berhasil!</h2>
+                    <p class="mb-0">Terima kasih, {{ nama }}</p>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="text-muted border-bottom pb-2">Rincian Pesanan</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Layanan:</span>
+                        <span class="fw-bold">{{ tipe }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>
+                            {% if is_door_to_door %}Tanggal Sewa:{% else %}Tanggal Main:{% endif %}
+                        </span>
+                        <span class="fw-bold">{{ tanggal }}</span>
+                    </div>
+
+                    {% if is_door_to_door %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Durasi Sewa:</span>
+                        <span class="fw-bold">{{ durasi }} Hari</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Metode:</span>
+                        <span class="fw-bold">{{ layanan_antar }}</span>
+                    </div>
+                    <div class="mt-3 p-3 bg-light rounded border">
+                        <small class="text-muted d-block mb-1">Alamat Pengiriman:</small>
+                        <span class="fw-bold text-dark">{{ alamat }}</span>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <small>Barang akan disiapkan. Mohon siapkan KTP saat serah terima.</small>
+                    </div>
+
+                    {% else %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Durasi Main:</span>
+                        <span class="fw-bold">{{ durasi }} Jam</span>
+                    </div>
+
+                    <div class="alert alert-info mt-3 text-center border-info">
+                        <small class="text-muted">Nomor Ruangan Anda:</small>
+                        <h3 class="mb-0 fw-bold text-primary">{{ nomor_ruangan }}</h3>
+                        <small>Silakan langsung menuju ruangan.</small>
+                    </div>
+                    {% endif %}
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Total Harga:</span>
+                        <span>Rp {{ total_harga }}</span>
+                    </div>
+
+                    {% if diskon > 0 %}
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Diskon {% if info_diskon %}({{ info_diskon }}){% endif %}:</span>
+                        <span>- Rp {{ diskon }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between mt-3 pt-3 border-top">
+                        <h4 class="fw-bold">Total Bayar:</h4>
+                        <h4 class="fw-bold text-success">Rp {{ total_bayar }}</h4>
+                    </div>
+
+                    <div class="alert alert-light border mt-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Dibayar via:</small>
+                            <span class="fw-bold text-primary">{{ metode_pembayaran }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <small class="text-muted">Status:</small>
+                            <span class="badge bg-success">Lunas / Verifikasi</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted d-block mb-3">Bukti transaksi telah dikirim ke: {{ email }}</small>
+                        <a href="{% url 'home' %}" class="btn btn-outline-dark">Kembali ke Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

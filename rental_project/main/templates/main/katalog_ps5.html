@@ -1,0 +1,65 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container">
+    <h2 class="section-title text-primary mb-5">PlayStation 5 Experience</h2>
+
+    <h4 class="mb-3 text-white"><i class="bi bi-building"></i> Main di Studio</h4>
+    <div class="row g-4 mb-5">
+        {% for item in room_paket %}
+        <div class="col-md-6">
+            <div class="card bg-dark text-white h-100 border-secondary {% if item.vip %}border-warning vip-glow{% endif %}">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <h3 class="card-title {% if item.vip %}text-warning{% endif %}">{{ item.tipe }}</h3>
+                        {% if item.vip %}<span class="badge bg-warning text-dark">VIP</span>{% endif %}
+                    </div>
+                    <h2 class="my-3">{{ item.harga }}</h2>
+                    <ul class="list-unstyled text-white-50">
+                        {% for fas in item.fasilitas %}<li><i class="bi bi-check2 text-primary"></i> {{ fas }}</li>{% endfor %}
+                    </ul>
+                    
+                    <form action="{% url 'booking' %}" method="get">
+                        <input type="hidden" name="tipe" value="{{ item.tipe }}">
+                        <button type="submit" class="btn w-100 fw-bold mt-3 {% if item.vip %}btn-warning btn-gold-hover{% else %}btn-primary{% endif %}">
+                            Booking {{ item.tipe }}
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h4 class="mb-3 text-white"><i class="bi bi-box-seam"></i> Layanan Door-to-Door (Bawa Pulang)</h4>
+    <div class="card bg-secondary bg-opacity-10 border-primary text-white mb-5">
+        <div class="card-body p-5">
+            {% for item in dtd_paket %}
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="text-primary fw-bold">{{ item.nama }}</h3>
+                    <p class="lead">{{ item.deskripsi }}</p>
+                    <h4 class="text-warning mb-3">{{ item.harga }}</h4>
+                    <ul class="list-inline">
+                        {% for fas in item.fasilitas %}
+                        <li class="list-inline-item badge bg-dark p-2 mb-2">✨ {{ fas }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    
+                    <form action="{% url 'booking' %}" method="get">
+                        <input type="hidden" name="tipe" value="{{ item.nama }} (Door-to-Door)">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold w-100 py-3 btn-gold-hover">
+                            SEWA SEKARANG
+                        </button>
+                    </form>
+                    
+                    <small class="d-block mt-2 text-muted">*Wajib KTP & Deposit</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

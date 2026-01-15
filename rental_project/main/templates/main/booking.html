@@ -1,0 +1,55 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container text-center" style="min-height: 80vh;">
+    <h2 class="section-title text-primary mb-3">PILIH PAKET BOOKING</h2>
+    <p class="text-white mb-5">Silakan pilih layanan yang ingin Anda sewa:</p>
+
+    <div class="row g-4 justify-content-center">
+        {% for item in paket_ps5 %}
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'booking' %}?tipe={{ item.tipe }}" class="text-decoration-none">
+                <div class="card bg-dark text-white border-primary h-100 btn-outline-primary hover-zoom p-3">
+                    <div class="card-body">
+                        <i class="bi bi-controller fs-1 text-primary mb-3"></i>
+                        <h4 class="card-title">{{ item.tipe }}</h4>
+                        <p class="text-white-50 small">Studio Rental</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+
+        {% for item in paket_ns2 %}
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'booking' %}?tipe={{ item.tipe }}" class="text-decoration-none">
+                <div class="card bg-dark text-white border-danger h-100 btn-outline-danger hover-zoom p-3">
+                    <div class="card-body">
+                        <i class="bi bi-nintendo-switch fs-1 text-danger mb-3"></i>
+                        <h4 class="card-title">{{ item.tipe }}</h4>
+                        <p class="text-white-50 small">Studio Rental</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+
+        {% for item in dtd_paket %}
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'booking' %}?tipe={{ item.nama }} (Door-to-Door)" class="text-decoration-none">
+                <div class="card bg-dark text-white border-warning h-100 btn-outline-warning hover-zoom p-3">
+                    <div class="card-body">
+                        <i class="bi bi-box-seam fs-1 text-warning mb-3"></i>
+                        <h4 class="card-title">{{ item.nama }}</h4>
+                        <p class="text-white-50 small">Layanan Bawa Pulang</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    .hover-zoom:hover { transform: scale(1.05); transition: 0.3s; background: rgba(255,255,255,0.1); }
+</style>
+{% endblock %}

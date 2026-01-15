@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<section class="py-5 container">
+    <h2 class="section-title text-primary mb-5">Koleksi Games</h2>
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-4">
+        {% for game in daftar_games %}
+        <div class="col">
+            <div class="card bg-dark text-white border-secondary h-100 shadow-sm">
+                <div style="height: 250px; overflow: hidden;">
+                    {% if game.gambar %}
+                        <img src="{{ game.gambar.url }}" class="card-img-top h-100" style="object-fit: cover;">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x400" class="card-img-top h-100">
+                    {% endif %}
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="card-title fw-bold">{{ game.judul }}</h6>
+                    <span class="badge bg-secondary">{{ game.get_kategori_display }}</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-white">
+            <p>Belum ada game yang diupload admin.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

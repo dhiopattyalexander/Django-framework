@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NF Rental | Gaming Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <img src="{% static 'images/nf-rental-logo.png' %}" alt="Logo" class="rounded-circle border border-primary me-2" width="40" height="40">
+                <span class="fw-bold tracking-wide">NF RENTAL</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="{% url 'fasilitas' %}">Fasilitas</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown">Katalog Konsol</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="{% url 'katalog_ps5' %}">🎮 Rental PS 5</a></li>
+                            <li><a class="dropdown-item" href="{% url 'katalog_ns2' %}">🍄 Rental NS 2</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary fw-bold px-4 rounded-pill shadow-sm neon-btn" href="{% url 'booking' %}">BOOKING</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-outline-light border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu">
+                            <i class="bi bi-list fs-3"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="sideMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold text-primary">MENU LAINNYA</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-grid gap-3">
+                <a href="{% url 'games' %}" class="btn btn-outline-secondary text-start p-3"><i class="bi bi-controller me-2 text-warning"></i> Daftar Games</a>
+                <a href="{% url 'tentang_kami' %}" class="btn btn-outline-secondary text-start p-3"><i class="bi bi-info-circle me-2 text-info"></i> Tentang Kami</a>
+                <a href="https://wa.me/6285888426839?text=Halo%20NF%20Rental%2C%20Saya..." target="_blank" class="btn btn-outline-secondary text-start p-3"><i class="bi bi-whatsapp me-2 text-success"></i> Hubungi Kami</a>
+            </div>
+            <div class="mt-5 text-center text-muted">
+                <small>NF Rental Project &copy; 2026</small><br>
+                <small class="text-primary">STT Terpadu Nurul Fikri</small>
+            </div>
+        </div>
+    </div>
+
+    <div style="min-height: 80vh;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="bg-black text-secondary pt-5 pb-3 mt-5 border-top border-primary border-3">
+        <div class="container">
+            <div class="row gy-4 justify-content-between">
+                <div class="col-md-6">
+                    <h5 class="text-primary text-uppercase mb-3">📍 Lokasi Rental</h5>
+                    <p>
+                        Jalan Lenteng Agung Raya No.20 RT.5/RW.1<br>
+                        Lenteng Agung, Srengseng Sawah, Kec. Jagakarsa,<br>
+                        Kota Jakarta Selatan, DKI Jakarta 12640
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end text-center">
+                    <h5 class="text-primary text-uppercase mb-3">📞 Kontak Kami</h5>
+                    <p>Ingin booking atau tanya-tanya?</p>
+                    <a href="https://wa.me/6285888426839?text=Halo%20NF%20Rental" target="_blank" class="btn btn-success fw-bold">
+                        Chat WhatsApp: 0858-8842-6839
+                    </a>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top border-dark">
+                <small>&copy; 2026 NF Rental - STT Terpadu Nurul Fikri.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
